@@ -1,0 +1,31 @@
+:root {
+  --color-fondo: #FFF7FA;
+  --color-filas: #FDEBF2;
+  --color-hover: #FAD8E6;
+  --color-botones: #F6C2D9;
+  --color-encabezados: #EFA5C6;
+
+  --texto-principal: #3D192B;
+  --texto-secundario: #7A3E5C;
+  --texto-claro: #FFFFFF;
+  --texto-acento: #B33B72;
+
+  --error-fondo: #FFE1E8;
+  --error-texto: #9E1B3B;
+  --error-borde: #F59BB0;
+
+  --success-fondo: #E8F8F0;
+  --success-texto: #1E6B47;
+  --success-borde: #9ADBB9;
+}
+
+header {
+  background-color: var(--color-encabezados);
+  color: var(--texto-claro);
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-size: 30px;
+  text-align: center;
+  font-weight: bold;
+  padding: 20px;
+  border-bottom: 1px solid var(--color-botones);
+}
