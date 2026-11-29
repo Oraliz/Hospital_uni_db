@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaEdit, FaSearch, FaTrash } from "react-icons/fa";
+import { FaEdit, FaPlus, FaSearch, FaTrash } from "react-icons/fa";
 import './tabla.css'
 
 function Tabla() {
@@ -57,6 +57,11 @@ function Tabla() {
                     <span className="icon"><FaSearch/></span>
                     <input className="input-search" placeholder="Buscar por id"/>
                 </div>
+                <button
+                    className="btn"
+                >
+                    <FaPlus /> Añadir
+                </button>
                 <button
                     className="btn"
                     disabled={!medicamentoSeleccionado}
