@@ -1,114 +1,130 @@
 import { useState } from "react";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { FaEdit, FaPlus, FaSearch, FaTrash } from "react-icons/fa";
 import ModalEditarD from "./modalDoc";
-
+import '../tabla.css'
 
 function TablaDoc() {
     const [isOpen, setIsOpen] = useState(false);
-
-    const [medicamentos] = useState([
+    const [doctores] = useState([
         {
             id: 1,
-            nombre_comercial: "Paracetamol",
-            stock: 100,
-            precio_unitario: 5.50,
-            via_administracion: "Oral",
-            en_venta: true,
-            id_laboratorio: "LAB001",
-            requiere_receta: false,
-            fecha_caducidad: "2027-05-10",
-            unidades_empaque: 20
+            cedula : "MED123456",
+            nombre: "Juan",
+            apellidoP: "Pérez",
+            apellidoM: "García",
+            telefono: "5512345678",
+            correo: "juan.perez@hospital.com",
+            codigoPostal: "06000",
+            paisOrigen: "México",
+            estado: 1
         },
         {
             id: 2,
-            nombre_comercial: "Amoxicilina",
-            stock: 50,
-            precio_unitario: 12.75,
-            via_administracion: "Oral",
-            en_venta: true,
-            id_laboratorio: "LAB002",
-            requiere_receta: true,
-            fecha_caducidad: "2026-12-31",
-            unidades_empaque: 30
+            cedula : "MED234567",
+            nombre: "María",
+            apellidoP: "López",
+            apellidoM: "Martínez",
+            telefono: "5587654321",
+            correo: "maria.lopez@hospital.com",
+            codigoPostal: "44100",
+            paisOrigen: "México",
+            estado: 1
         }
     ]);
 
-    const [medicamentoSeleccionado, setMedicamentoSeleccionado] = useState(null);
+    const [DoctorSeleccionado, setDoctorSeleccionado] = useState(null);
 
-    const seleccionarMedicamento = (medicamento) => {
-        setMedicamentoSeleccionado(medicamento);
+    const seleccionarDoctor = (doctor) => {
+        setDoctorSeleccionado(doctor);
     };
 
-    const eliminarMedicamento = () => {
-        if (medicamentoSeleccionado) {
-            console.log("Eliminar:", medicamentoSeleccionado);
+    const editarDoctor = () => {
+        if (DoctorSeleccionado) {
+            console.log("Editar:", DoctorSeleccionado);
         }
     };
 
+    const eliminarDoctor = () => {
+        if (DoctorSeleccionado) {
+            console.log("Eliminar:", DoctorSeleccionado);
+        }
+    };
     return (
-        <div className="container mt-4">
-            <h1 className="mb-4">Tabla de Medicamentos</h1>
+        <div className="container">
+            <h1 className="Encabezado"> REGISTROS DE DOCTORES</h1>
 
-            <div className="mb-3">
-
-                <div className='btn-EditDoctor'>
-                    <button onClick={() => setIsOpen(true)} className='icon-button'> Editar Doctor</button>
+            <div className="container-botones">
+                <div className="container-search">
+                    <span className="icon"><FaSearch/></span>
+                    <input className="input-search" placeholder="Buscar por id"/>
                 </div>
+                <button
+                    className="btn"
+                >
+                    <FaPlus /> Añadir
+                </button>
+
+                <button 
+                    className="btn"
+                    /*disabled={!medicamentoSeleccionado}*/
+                    onClick={() => setIsOpen(true)} > 
+                    <FaEdit /> Editar
+                    </button>
                 <ModalEditarD isOpen={isOpen} onClose={() => {setIsOpen(false); }} />
 
                 <button
-                    className="btn btn-danger"
-                    disabled={!medicamentoSeleccionado}
-                    onClick={eliminarMedicamento}
+                    className="btn"
+                    disabled={!DoctorSeleccionado}
+                    onClick={eliminarDoctor}
                 >
                     <FaTrash /> Eliminar
                 </button>
             </div>
-
-            <table className="table table-striped table-hover">
-                <thead className="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre Comercial</th>
-                        <th>Stock</th>
-                        <th>Precio</th>
-                        <th>Vía Administración</th>
-                        <th>En Venta</th>
-                        <th>Laboratorio</th>
-                        <th>Requiere Receta</th>
-                        <th>Fecha Caducidad</th>
-                        <th>Unidades Empaque</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {medicamentos.map((medicamento) => (
-                        <tr
-                            key={medicamento.id}
-                            onClick={() => seleccionarMedicamento(medicamento)}
-                            style={{
-                                cursor: "pointer",
-                                backgroundColor:
-                                    medicamentoSeleccionado?.id === medicamento.id
-                                        ? "#d4edda"
-                                        : ""
-                            }}
-                        >
-                            <td>{medicamento.id}</td>
-                            <td>{medicamento.nombre_comercial}</td>
-                            <td>{medicamento.stock}</td>
-                            <td>${medicamento.precio_unitario}</td>
-                            <td>{medicamento.via_administracion}</td>
-                            <td>{medicamento.en_venta ? "Sí" : "No"}</td>
-                            <td>{medicamento.id_laboratorio}</td>
-                            <td>
-                                {medicamento.requiere_receta ? "Sí" : "No"}
-                            </td>
-                            <td>{medicamento.fecha_caducidad}</td>
-                            <td>{medicamento.unidades_empaque}</td>
+            
+            <div className="scroll">
+                <table className="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cédula</th>
+                            <th>Nombre</th>
+                            <th>Apellido Paterno</th>
+                            <th>Apellido Materno</th>
+                            <th>Telefono</th>
+                            <th>Correo</th>
+                            <th>Codigo Postal</th>
+                            <th>País Origen</th>
+                            <th>Estado</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {doctores.map((doctor) => (
+                            <tr
+                                key={doctor.id}
+                                onClick={() => seleccionaDoctor(doctor)}
+                                style={{
+                                    cursor: "pointer",
+                                    backgroundColor:
+                                        DoctorSeleccionado?.id === doctor.id
+                                            ? "#d4edda"
+                                            : ""
+                                }}
+                            >
+                                <td>{doctor.id}</td>
+                                <td>{doctor.cedula}</td>
+                                <td>{doctor.nombre}</td>
+                                <td>{doctor.apellidoP}</td>
+                                <td>{doctor.apellidoM}</td>
+                                <td>{doctor.telefono}</td>
+                                <td>{doctor.correo}</td>
+                                <td>{doctor.codigoPostal}</td>
+                                <td>{doctor.paisOrigen}</td>
+                                <td>{doctor.estado}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }
