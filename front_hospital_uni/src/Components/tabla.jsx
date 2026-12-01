@@ -1,54 +1,29 @@
 import { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
+import { useMedicamentos } from "./metodos.jsx";
 
-function Tabla() {
-    const [medicamentos] = useState([
-        {
-            id: 1,
-            nombre_comercial: "Paracetamol",
-            stock: 100,
-            precio_unitario: 5.50,
-            via_administracion: "Oral",
-            en_venta: true,
-            id_laboratorio: "LAB001",
-            requiere_receta: false,
-            fecha_caducidad: "2027-05-10",
-            unidades_empaque: 20
-        },
-        {
-            id: 2,
-            nombre_comercial: "Amoxicilina",
-            stock: 50,
-            precio_unitario: 12.75,
-            via_administracion: "Oral",
-            en_venta: true,
-            id_laboratorio: "LAB002",
-            requiere_receta: true,
-            fecha_caducidad: "2026-12-31",
-            unidades_empaque: 30
-        }
-    ]);
-
+export default function Tabla() {
     const [medicamentoSeleccionado, setMedicamentoSeleccionado] = useState(null);
-
-    const seleccionarMedicamento = (medicamento) => {
-        setMedicamentoSeleccionado(medicamento);
-    };
+    const { medicamentos, loading, eliminarMedicamento } = useMedicamentos();
 
     const editarMedicamento = () => {
         if (medicamentoSeleccionado) {
             console.log("Editar:", medicamentoSeleccionado);
+            // Aquí abres tu modal de editar
         }
     };
 
-    const eliminarMedicamento = () => {
+    const handleEliminar = () => {
         if (medicamentoSeleccionado) {
-            console.log("Eliminar:", medicamentoSeleccionado);
+            eliminarMedicamento(medicamentoSeleccionado.id);
+            setMedicamentoSeleccionado(null);
         }
     };
+
+    if (loading) return <p>Cargando medicamentos...</p>;
 
     return (
-        <div className="container mt-4">
+        <div className="container">
             <h1 className="mb-4">Tabla de Medicamentos</h1>
 
             <div className="mb-3">
@@ -59,18 +34,17 @@ function Tabla() {
                 >
                     <FaEdit /> Editar
                 </button>
-
                 <button
                     className="btn btn-danger"
                     disabled={!medicamentoSeleccionado}
-                    onClick={eliminarMedicamento}
+                    onClick={handleEliminar}
                 >
                     <FaTrash /> Eliminar
                 </button>
             </div>
 
-            <table className="table table-striped table-hover">
-                <thead className="table-dark">
+            <table className="table">
+                <thead>
                     <tr>
                         <th>ID</th>
                         <th>Nombre Comercial</th>
@@ -88,13 +62,13 @@ function Tabla() {
                     {medicamentos.map((medicamento) => (
                         <tr
                             key={medicamento.id}
-                            onClick={() => seleccionarMedicamento(medicamento)}
+                            onClick={() => setMedicamentoSeleccionado(medicamento)}
                             style={{
                                 cursor: "pointer",
                                 backgroundColor:
                                     medicamentoSeleccionado?.id === medicamento.id
                                         ? "#d4edda"
-                                        : ""
+                                        : "",
                             }}
                         >
                             <td>{medicamento.id}</td>
@@ -104,17 +78,15 @@ function Tabla() {
                             <td>{medicamento.via_administracion}</td>
                             <td>{medicamento.en_venta ? "Sí" : "No"}</td>
                             <td>{medicamento.id_laboratorio}</td>
-                            <td>
-                                {medicamento.requiere_receta ? "Sí" : "No"}
-                            </td>
+                            <td>{medicamento.requiere_receta ? "Sí" : "No"}</td>
                             <td>{medicamento.fecha_caducidad}</td>
                             <td>{medicamento.unidades_empaque}</td>
                         </tr>
                     ))}
                 </tbody>
             </table>
+
+            {medicamentos.length === 0 && <p>No hay medicamentos registrados</p>}
         </div>
     );
 }
-
-export default Tabla;
