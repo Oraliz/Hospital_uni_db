@@ -2,9 +2,15 @@ import { useState } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import { useMedicamentos } from "./metodos.jsx";
 
-export default function Tabla() {
-    const [medicamentoSeleccionado, setMedicamentoSeleccionado] = useState(null);
+function Tabla() {
     const { medicamentos, loading, eliminarMedicamento } = useMedicamentos();
+    const [medicamentoSeleccionado, setMedicamentoSeleccionado] = useState(null);
+
+    const seleccionarMedicamento = (medicamento) => {
+        setMedicamentoSeleccionado((prev) =>
+            prev?.id === medicamento.id ? null : medicamento
+        );
+    };
 
     const editarMedicamento = () => {
         if (medicamentoSeleccionado) {
@@ -13,22 +19,26 @@ export default function Tabla() {
         }
     };
 
-    const handleEliminar = () => {
+    const handleEliminar = async () => {
         if (medicamentoSeleccionado) {
-            eliminarMedicamento(medicamentoSeleccionado.id);
-            setMedicamentoSeleccionado(null);
+            try {
+                await eliminarMedicamento(medicamentoSeleccionado.id);
+                setMedicamentoSeleccionado(null);
+            } catch (error) {
+                console.error(error);
+            }
         }
     };
 
     if (loading) return <p>Cargando medicamentos...</p>;
 
     return (
-        <div className="container">
+        <div className="container mt-4">
             <h1 className="mb-4">Tabla de Medicamentos</h1>
 
             <div className="mb-3">
                 <button
-                    className="btn btn-warning me-2"
+                    className="btn btn-primary me-2"
                     disabled={!medicamentoSeleccionado}
                     onClick={editarMedicamento}
                 >
@@ -43,8 +53,8 @@ export default function Tabla() {
                 </button>
             </div>
 
-            <table className="table">
-                <thead>
+            <table className="table table-striped table-hover">
+                <thead className="table-dark">
                     <tr>
                         <th>ID</th>
                         <th>Nombre Comercial</th>
@@ -62,7 +72,7 @@ export default function Tabla() {
                     {medicamentos.map((medicamento) => (
                         <tr
                             key={medicamento.id}
-                            onClick={() => setMedicamentoSeleccionado(medicamento)}
+                            onClick={() => seleccionarMedicamento(medicamento)}
                             style={{
                                 cursor: "pointer",
                                 backgroundColor:
@@ -85,8 +95,8 @@ export default function Tabla() {
                     ))}
                 </tbody>
             </table>
-
-            {medicamentos.length === 0 && <p>No hay medicamentos registrados</p>}
         </div>
     );
 }
+
+export default Tabla;

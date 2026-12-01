@@ -1,0 +1,98 @@
+.container{
+    margin-top: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    height: 100%;
+}
+
+.Encabezado{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 10px;
+    font-size: 30px;
+    text-align: center;
+    color: var(--texto-principal);
+}
+
+.container-botones{
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.container-search{
+    display: flex;
+    align-items: stretch;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background-color: var(--color-botones);
+    border-radius: 10px 0 0 10px;
+}
+
+.input-search {
+    padding: 10px;
+    border: 1px solid var(--color-botones);
+    border-radius: 0 10px 10px 0;
+    outline: none;
+}
+
+.btn{
+    border-radius: 10px;
+    padding: 10px;
+    background-color: var(--color-botones);
+    color: rgb(0, 0, 0);
+    border: none;
+    cursor: pointer;
+
+    &:hover{
+        background-color: var(--color-hover);
+    }
+}
+.scroll{
+    padding: 10px;
+    height: auto;
+    width: 100%;
+    overflow-x: auto;
+}
+table{
+    width: 100%;
+    border-radius: 10px;
+    border-spacing: 0;
+    border-collapse: separate;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-align: center;
+}
+tbody td{
+    padding: 10px;
+    border-bottom: 2px solid var(--texto-claro);
+    background-color: var(--color-filas);
+}
+tbody tr:last-child td:first-child{
+    border-bottom-left-radius: 10px;
+}
+tbody tr:last-child td:last-child{
+    border-bottom-right-radius: 10px;
+}
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+thead th{
+    padding: 10px;
+    height: 50px;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--texto-claro);
+    background-color: var(--color-encabezados);
+}
+thead tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+}
+thead tr:first-child th:last-child {
+    border-top-right-radius: 10px;
+}

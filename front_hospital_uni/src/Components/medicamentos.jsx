@@ -4,9 +4,7 @@ import Tabla from "./tabla.jsx";
 
 function MedicamentoScreen() {
     return (
-        <div>
-            <Tabla />
-        </div>
+        <Tabla />
     )
 }
 
