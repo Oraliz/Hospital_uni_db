@@ -1,8 +1,11 @@
 .container{
     margin-top: 0;
-    padding: 0;
+    padding: 0 10px;
     background-color: var(--color-fondo);
     height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 .Encabezado{
@@ -19,11 +22,15 @@
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .container-search{
     display: flex;
     align-items: stretch;
+    flex: 1;
+    min-width: 180px;
+    max-width: 320px;
 }
 
 .icon {
@@ -40,6 +47,8 @@
     border: 1px solid var(--color-botones);
     border-radius: 0 10px 10px 0;
     outline: none;
+    width: 100%;
+    min-width: 0;
 }
 
 .btn{
@@ -49,6 +58,10 @@
     color: rgb(0, 0, 0);
     border: none;
     cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 
     &:hover{
         background-color: var(--color-hover);
@@ -59,9 +72,12 @@
     height: auto;
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
 }
 table{
     width: 100%;
+    min-width: 800px;
     border-radius: 10px;
     border-spacing: 0;
     border-collapse: separate;
@@ -72,6 +88,7 @@ tbody td{
     padding: 10px;
     border-bottom: 2px solid var(--texto-claro);
     background-color: var(--color-filas);
+    white-space: nowrap;
 }
 tbody tr:last-child td:first-child{
     border-bottom-left-radius: 10px;
@@ -95,4 +112,81 @@ thead tr:first-child th:first-child {
 }
 thead tr:first-child th:last-child {
     border-top-right-radius: 10px;
+}
+
+
+@media (max-width: 900px){
+    .Encabezado{
+        font-size: 24px;
+    }
+
+    .container-botones{
+        justify-content: center;
+    }
+
+    .container-search{
+        max-width: none;
+        order: -1;
+        flex-basis: 100%;
+    }
+
+    .btn{
+        flex: 1;
+        justify-content: center;
+    }
+
+    table{
+        min-width: 700px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px){
+    .container{
+        padding: 0 8px;
+    }
+
+    .Encabezado{
+        font-size: 20px;
+        margin: 12px 5px;
+    }
+
+    .container-botones{
+        margin: 10px 0;
+        gap: 8px;
+    }
+
+    .container-search{
+        flex-basis: 100%;
+    }
+
+    .btn{
+        padding: 10px 8px;
+        font-size: 13px;
+        flex: 1 1 30%;
+    }
+
+    .scroll{
+        padding: 5px 0 10px 0;
+    }
+
+    table{
+        min-width: 650px;
+        font-size: 13px;
+    }
+
+    tbody td, thead th{
+        padding: 8px 6px;
+    }
+}
+
+/* Celular chico */
+@media (max-width: 380px){
+    .Encabezado{
+        font-size: 18px;
+    }
+
+    .btn{
+        flex: 1 1 100%; 
+    }
 }
